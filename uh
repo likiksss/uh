@@ -1,0 +1,19 @@
+local player = game.Players.LocalPlayer
+local chatEvent = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents"):FindFirstChild("SayMessageRequest")
+
+if chatEvent then
+    player.Chatted:Connect(function(msg)
+        if msg:lower() == "uh" then
+            spawn(function()
+                while true do
+                    chatEvent:FireServer("uhh uhh", "All")
+                    wait(0.1)  -- Adjust wait time to avoid chat rate limits
+                end
+            end)
+            wait(2)  -- Let it spam for a short while before rejoining
+            game:GetService("TeleportService"):Teleport(game.16157889388, player)
+        end
+    end)
+else
+    warn("Chat event not found. This script may not work in this game.")
+end
